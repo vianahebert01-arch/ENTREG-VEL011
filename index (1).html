@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuscritos de Enoque — Área de Membros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--bg2:#0e0c1f;--bg3:#13112a;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold-dim:rgba(201,168,76,0.2);
+  --purple:#7c3aed;--purple-soft:#a87cc4;
+  --teal:#2dd4bf;
+  --text:#e8e0d0;--text-muted:#6a6258;--text-soft:#a09080;
+  --card:#0f0d22;--card-border:rgba(201,168,76,0.12);
+  --ff-d:'IM Fell English',serif;
+  --ff-u:'Philosopher',sans-serif;
+  --ff-b:'Crimson Pro',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-b);overflow-x:hidden}
+
+/* CANVAS */
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+.nb{position:fixed;border-radius:50%;filter:blur(140px);opacity:0.055;pointer-events:none;z-index:0;animation:nbp 22s ease-in-out infinite}
+.nb1{width:900px;height:900px;background:radial-gradient(circle,#0d4a4a,transparent);top:-250px;left:-250px}
+.nb2{width:700px;height:700px;background:radial-gradient(circle,#1a0a3d,transparent);bottom:5%;right:-150px;animation-delay:-9s}
+.nb3{width:500px;height:500px;background:radial-gradient(circle,#3d1a00,transparent);top:45%;left:20%;animation-delay:-16s}
+@keyframes nbp{0%,100%{transform:scale(1);opacity:0.055}50%{transform:scale(1.18);opacity:0.1}}
+
+/* NAVBAR */
+nav{
+  position:sticky;top:0;left:0;right:0;height:62px;z-index:100;
+  background:rgba(7,7,15,0.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(201,168,76,0.1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;
+}
+.nav-brand{display:flex;align-items:center;gap:0.65rem}
+.nav-eye{font-size:1.3rem;animation:spin 30s linear infinite;display:inline-block;filter:drop-shadow(0 0 8px var(--gold))}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.nav-title{font-family:var(--ff-d);font-size:1rem;color:var(--gold);letter-spacing:0.04em;text-shadow:0 0 18px rgba(201,168,76,0.35)}
+.nav-tag{font-family:var(--ff-u);font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple-soft);margin-left:0.5rem;opacity:0.8}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-pdf{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080604;
+  font-family:var(--ff-u);font-weight:700;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.44rem 1.1rem;border-radius:6px;text-decoration:none;
+  box-shadow:0 0 16px rgba(201,168,76,0.28);transition:transform 0.2s,box-shadow 0.2s;
+}
+.nav-pdf:hover{transform:translateY(-1px);box-shadow:0 0 28px rgba(201,168,76,0.5)}
+
+/* HERO BANNER */
+.hero{
+  position:relative;z-index:1;
+  min-height:62vh;display:flex;align-items:flex-end;
+  padding:0 4vw 4.5rem;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%,rgba(124,58,237,0.14) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 80% at 5% 50%,rgba(45,212,191,0.04) 0%,transparent 50%),
+    linear-gradient(to bottom,transparent 20%,rgba(7,7,15,0.7) 65%,var(--bg) 100%);
+}
+/* hero fake background art */
+.hero-art{
+  position:absolute;inset:0;z-index:0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Ccircle cx='400' cy='200' r='180' fill='none' stroke='rgba(201,168,76,0.06)' stroke-width='1'/%3E%3Ccircle cx='400' cy='200' r='130' fill='none' stroke='rgba(201,168,76,0.04)' stroke-width='1'/%3E%3Ccircle cx='400' cy='200' r='80' fill='none' stroke='rgba(201,168,76,0.08)' stroke-width='1'/%3E%3Cline x1='220' y1='200' x2='580' y2='200' stroke='rgba(201,168,76,0.04)' stroke-width='1'/%3E%3Cline x1='400' y1='20' x2='400' y2='380' stroke='rgba(201,168,76,0.04)' stroke-width='1'/%3E%3C/svg%3E") center/cover no-repeat;
+  opacity:0.4;
+}
+.hero-content{position:relative;z-index:1;max-width:640px}
+.hero-label{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  background:rgba(201,168,76,0.1);border:1px solid var(--gold-dim);
+  border-radius:20px;padding:0.27rem 0.85rem;
+  font-family:var(--ff-u);font-size:0.68rem;letter-spacing:0.18em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1rem;
+}
+.hero-label::before{content:"✦";font-size:0.52rem}
+.hero-sub{font-family:var(--ff-u);font-size:0.82rem;color:var(--purple-soft);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:0.7rem}
+.hero h1{
+  font-family:var(--ff-d);font-size:clamp(2.6rem,6vw,4.8rem);
+  color:#f5f0e8;line-height:1.08;margin-bottom:0.55rem;
+  text-shadow:0 0 80px rgba(201,168,76,0.28),0 0 160px rgba(201,168,76,0.1);
+}
+.hero-desc{
+  font-size:1.08rem;color:rgba(232,224,208,0.68);
+  max-width:500px;line-height:1.75;margin-bottom:2rem;font-style:italic;
+}
+.hero-btns{display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080604;
+  font-family:var(--ff-u);font-weight:700;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.8rem 1.9rem;border-radius:8px;text-decoration:none;
+  box-shadow:0 4px 38px rgba(201,168,76,0.4);
+  animation:pgold 3s ease-in-out infinite;transition:transform 0.2s;
+}
+@keyframes pgold{0%,100%{box-shadow:0 4px 38px rgba(201,168,76,0.4)}50%{box-shadow:0 4px 60px rgba(201,168,76,0.7),0 0 80px rgba(201,168,76,0.16)}}
+.btn-primary:hover{transform:translateY(-2px);animation:none;box-shadow:0 8px 55px rgba(201,168,76,0.6)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);
+  color:var(--text);font-family:var(--ff-u);font-weight:700;
+  font-size:0.9rem;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.8rem 1.5rem;border-radius:8px;text-decoration:none;cursor:pointer;
+  transition:background 0.2s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.12)}
+
+/* FACTS BAR */
+.facts-bar{
+  position:relative;z-index:1;
+  display:flex;background:rgba(14,12,31,0.9);
+  border-top:1px solid rgba(201,168,76,0.08);border-bottom:1px solid rgba(201,168,76,0.08);
+}
+.fb{
+  flex:1;padding:1rem 1.5rem;text-align:center;
+  border-right:1px solid rgba(201,168,76,0.07);
+  display:flex;align-items:center;justify-content:center;gap:0.7rem;
+}
+.fb:last-child{border-right:none}
+.fb-ico{font-size:1.2rem;filter:drop-shadow(0 0 5px var(--gold))}
+.fb-v{font-family:var(--ff-d);font-size:1.1rem;color:var(--gold)}
+.fb-l{font-family:var(--ff-u);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)}
+
+/* SECTION TITLE */
+.sec{position:relative;z-index:1;padding:3rem 4vw 0}
+.sec-head{display:flex;align-items:center;gap:0.9rem;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.08)}
+.sec-ico{font-size:1.5rem;filter:drop-shadow(0 0 8px var(--gold))}
+.sec-title{font-family:var(--ff-d);font-size:1.5rem;color:var(--text)}
+.sec-badge{font-family:var(--ff-u);font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;background:rgba(201,168,76,0.12);border:1px solid var(--gold-dim);color:var(--gold);padding:0.22rem 0.7rem;border-radius:20px}
+
+/* MODULE GRID */
+.mod-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:1rem;margin-bottom:3.5rem;
+}
+
+/* MODULE CARD */
+.mc{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  text-decoration:none;display:block;
+  transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+  position:relative;
+}
+.mc:hover{
+  transform:scale(1.035) translateY(-4px);
+  box-shadow:0 12px 55px rgba(0,0,0,0.65),0 0 0 1px rgba(201,168,76,0.28);
+  border-color:rgba(201,168,76,0.28);z-index:2;
+}
+/* thumbnail */
+.mc-thumb{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden}
+.mc-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.mc-dur{
+  position:absolute;bottom:6px;right:7px;
+  background:rgba(0,0,0,0.8);font-family:var(--ff-u);
+  font-size:0.66rem;color:#ccc;padding:0.13rem 0.4rem;border-radius:3px;
+}
+.mc-num{
+  position:absolute;top:8px;left:9px;
+  background:rgba(0,0,0,0.75);font-family:var(--ff-u);
+  font-size:0.65rem;color:var(--gold);padding:0.12rem 0.45rem;border-radius:3px;letter-spacing:0.06em;
+}
+.mc-play-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.45);opacity:0;transition:opacity 0.2s;
+}
+.mc:hover .mc-play-overlay{opacity:1}
+.mc-play-btn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:#111}
+/* body */
+.mc-body{padding:0.8rem 0.95rem 0.9rem}
+.mc-label{font-family:var(--ff-u);font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--purple-soft);margin-bottom:0.25rem}
+.mc-title{font-family:var(--ff-d);font-size:0.98rem;color:var(--text);line-height:1.3;margin-bottom:0.4rem}
+.mc-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:0.7rem;padding-top:0.6rem;border-top:1px solid rgba(255,255,255,0.05)}
+.mc-meta{font-family:var(--ff-u);font-size:0.65rem;color:var(--text-muted)}
+.mc-arrow{color:var(--gold);font-size:0.85rem;opacity:0.6;transition:opacity 0.2s,transform 0.2s}
+.mc:hover .mc-arrow{opacity:1;transform:translateX(3px)}
+
+/* PROGRESS BAR */
+.mc-prog{height:2px;background:rgba(255,255,255,0.06);margin-top:0.55rem;border-radius:2px}
+.mc-prog-fill{height:100%;border-radius:2px;background:linear-gradient(to right,var(--gold),var(--gold2))}
+
+/* PDF BANNER */
+.pdf-section{position:relative;z-index:1;padding:0 4vw 3rem}
+.pdf-banner{
+  background:linear-gradient(135deg,rgba(18,12,42,0.97),rgba(8,20,20,0.96));
+  border:1px solid rgba(201,168,76,0.22);border-radius:16px;overflow:hidden;
+  display:flex;align-items:center;gap:2rem;padding:2.2rem 2.4rem;
+  box-shadow:0 8px 55px rgba(0,0,0,0.5),inset 0 0 55px rgba(201,168,76,0.025);
+  position:relative;
+}
+.pdf-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 100% at 0% 50%,rgba(201,168,76,0.07),transparent);pointer-events:none}
+.pdf-ico{flex-shrink:0;font-size:3.6rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.55));animation:gsc 3s ease-in-out infinite}
+@keyframes gsc{0%,100%{filter:drop-shadow(0 0 10px rgba(201,168,76,0.4))}50%{filter:drop-shadow(0 0 32px rgba(201,168,76,0.75))}}
+.pdf-body{flex:1;position:relative;z-index:1}
+.pdf-tag{display:inline-block;background:rgba(201,168,76,0.12);border:1px solid var(--gold-dim);border-radius:20px;font-family:var(--ff-u);font-size:0.64rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);padding:0.22rem 0.75rem;margin-bottom:0.6rem}
+.pdf-body h2{font-family:var(--ff-d);font-size:clamp(1.2rem,2.8vw,1.85rem);color:var(--gold);text-shadow:0 0 25px rgba(201,168,76,0.28);margin-bottom:0.25rem}
+.pdf-body p{font-size:0.9rem;color:rgba(232,224,208,0.6);font-style:italic;margin-bottom:1.1rem;line-height:1.6}
+.pdf-list{list-style:none;margin-bottom:1.2rem;display:flex;flex-direction:column;gap:0.28rem}
+.pdf-list li{font-size:0.84rem;color:rgba(232,224,208,0.65);display:flex;align-items:flex-start;gap:0.45rem}
+.pdf-list li::before{content:"✦";color:var(--gold);font-size:0.56rem;margin-top:0.33rem;flex-shrink:0}
+.pdf-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-pdf{display:inline-flex;align-items:center;gap:0.45rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080604;font-family:var(--ff-u);font-weight:700;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.7rem 1.6rem;border-radius:8px;text-decoration:none;box-shadow:0 4px 26px rgba(201,168,76,0.4);transition:transform 0.2s,box-shadow 0.2s}
+.btn-pdf:hover{transform:translateY(-2px);box-shadow:0 8px 46px rgba(201,168,76,0.6)}
+.free-tag{font-family:var(--ff-u);font-size:0.74rem;color:var(--text-muted)}
+.free-tag strong{color:var(--teal)}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:2.5rem 2rem 2rem;border-top:1px solid rgba(201,168,76,0.07)}
+.foot-logo{font-family:var(--ff-d);font-size:0.95rem;color:var(--gold);opacity:0.5;margin-bottom:0.45rem}
+.foot-copy{font-family:var(--ff-u);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  nav{padding:0 1.2rem}
+  .hero{padding:0 5vw 3.5rem}
+  .sec{padding:2.5rem 5vw 0}
+  .pdf-section{padding:0 5vw 2.5rem}
+  .pdf-banner{flex-direction:column;text-align:center;padding:1.6rem 1.2rem}
+  .pdf-ico{font-size:2.8rem}
+  .pdf-row{justify-content:center}
+  .facts-bar{flex-wrap:wrap}
+  .fb{flex:1 1 45%;border-bottom:1px solid rgba(201,168,76,0.07)}
+  .mod-grid{grid-template-columns:1fr 1fr}
+  .nav-tag{display:none}
+}
+@media(max-width:400px){
+  .mod-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+<div class="nb nb1"></div>
+<div class="nb nb2"></div>
+<div class="nb nb3"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-eye">👁</span>
+    <span class="nav-title">Manuscritos de Enoque</span>
+    <span class="nav-tag">Biblioteca Sagrada</span>
+  </div>
+  <div class="nav-right">
+    <a class="nav-pdf" href="https://drive.google.com/file/d/1uH-KKves4JC7FSbs4psO32ZL_0ejxxWu/view?usp=sharing" target="_blank" rel="noopener">📜 PDF Grátis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-art"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-label">Textos Proibidos do Sétimo Patriarca</div>
+    <p class="hero-sub">Biblioteca Sagrada · Edição Completa</p>
+    <h1>Os Manuscritos<br>de Enoque</h1>
+    <p class="hero-desc">200 anjos rebeldes. Segredos apagados pela Igreja. O homem que subiu aos céus sem morrer. Três livros apócrifos narrados na íntegra.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://drive.google.com/file/d/1uH-KKves4JC7FSbs4psO32ZL_0ejxxWu/view?usp=sharing" target="_blank" rel="noopener">📜 Baixar PDF Gratuito</a>
+      <a class="btn-ghost" href="#modulos">▶ Ver Módulos</a>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS BAR -->
+<div class="facts-bar rv">
+  <div class="fb"><span class="fb-ico">📜</span><div><span class="fb-v">3</span> <span class="fb-l">Livros</span></div></div>
+  <div class="fb"><span class="fb-ico">🕯️</span><div><span class="fb-v">+8h</span> <span class="fb-l">Narração</span></div></div>
+  <div class="fb"><span class="fb-ico">⚔️</span><div><span class="fb-v">200</span> <span class="fb-l">Anjos Rebeldes</span></div></div>
+  <div class="fb"><span class="fb-ico">👁</span><div><span class="fb-v">365</span> <span class="fb-l">Anos Vividos</span></div></div>
+</div>
+
+<!-- PDF BANNER -->
+<div class="pdf-section rv">
+  <div class="pdf-banner">
+    <div class="pdf-ico">📜</div>
+    <div class="pdf-body">
+      <span class="pdf-tag">✦ Livro Digital Gratuito</span>
+      <h2>O Livro de Enoque I, II e III — Completo</h2>
+      <p>Tradução integral com notas, referências bíblicas e comentários. O texto que a Igreja removeu do cânone — e que ainda é citado nas Escrituras.</p>
+      <ul class="pdf-list">
+        <li>Os três livros reunidos em um único volume</li>
+        <li>Tradução integral com notas e referências bíblicas</li>
+        <li>Citado diretamente em Judas, Hebreus e 2º de Pedro</li>
+      </ul>
+      <div class="pdf-row">
+        <a class="btn-pdf" href="https://drive.google.com/file/d/1uH-KKves4JC7FSbs4psO32ZL_0ejxxWu/view?usp=sharing" target="_blank" rel="noopener">⬇ Acessar Livro Digital Gratuito</a>
+        <span class="free-tag">Acesso imediato · <strong>100% Gratuito</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULOS -->
+<section class="sec rv" id="modulos">
+  <div class="sec-head">
+    <span class="sec-ico">📖</span>
+    <span class="sec-title">Os Três Livros de Enoque</span>
+    <span class="sec-badge">3 módulos</span>
+  </div>
+
+  <div class="mod-grid">
+
+    <!-- MÓDULO 1 -->
+    <a class="mc" href="video.html?id=1" >
+      <div class="mc-thumb">
+        <div class="mc-art" style="background:linear-gradient(135deg,#0c0a28,#1a0a3d,#0c1e1e)">⚔️</div>
+        <span class="mc-num">LIVRO 1</span>
+        <span class="mc-dur">4h 30min</span>
+        <div class="mc-play-overlay"><div class="mc-play-btn">▶</div></div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-label">Primeiro Livro de Enoque</p>
+        <h3 class="mc-title">O Livro dos Vigilantes</h3>
+        <p class="mc-desc">200 anjos Sentinelas abandonaram os céus e ensinaram segredos proibidos à humanidade.</p>
+        <div class="mc-prog"><div class="mc-prog-fill" style="width:0%"></div></div>
+        <div class="mc-foot">
+          <span class="mc-meta">🕯️ 4h 30min · Narração completa</span>
+          <span class="mc-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- MÓDULO 2 -->
+    <a class="mc" href="video.html?id=2">
+      <div class="mc-thumb">
+        <div class="mc-art" style="background:linear-gradient(135deg,#081808,#0d1f2e,#180a30)">✨</div>
+        <span class="mc-num">LIVRO 2</span>
+        <span class="mc-dur">2h 15min</span>
+        <div class="mc-play-overlay"><div class="mc-play-btn">▶</div></div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-label">Segundo Livro de Enoque</p>
+        <h3 class="mc-title">Os Segredos Revelados</h3>
+        <p class="mc-desc">Enoque é levado aos céus por dois anjos e contempla os tronos divinos e a luz infinita.</p>
+        <div class="mc-prog"><div class="mc-prog-fill" style="width:0%"></div></div>
+        <div class="mc-foot">
+          <span class="mc-meta">🕯️ 2h 15min · Narração completa</span>
+          <span class="mc-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- MÓDULO 3 -->
+    <a class="mc" href="video.html?id=3">
+      <div class="mc-thumb">
+        <div class="mc-art" style="background:linear-gradient(135deg,#1a0a00,#2a1505,#08082a)">👑</div>
+        <span class="mc-num">LIVRO 3</span>
+        <span class="mc-dur">1h 45min</span>
+        <div class="mc-play-overlay"><div class="mc-play-btn">▶</div></div>
+      </div>
+      <div class="mc-body">
+        <p class="mc-label">Terceiro Livro de Enoque</p>
+        <h3 class="mc-title">O Livro dos Palácios</h3>
+        <p class="mc-desc">Enoque atravessa os sete céus e é transformado no arcanjo Metatron, governante celestial.</p>
+        <div class="mc-prog"><div class="mc-prog-fill" style="width:0%"></div></div>
+        <div class="mc-foot">
+          <span class="mc-meta">🕯️ 1h 45min · Narração completa</span>
+          <span class="mc-arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+
+<footer>
+  <p class="foot-logo">👁 Manuscritos de Enoque</p>
+  <p class="foot-copy">© 2025 O Livro de Enoque — Todos os direitos reservados</p>
+</footer>
+
+<script>
+// REVEAL
+document.querySelectorAll('.rv').forEach(el=>{
+  new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}});
+  },{threshold:0.07}).observe(el);
+});
+
+// STARFIELD + METEORS + PARALLAX
+(function(){
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  let stars=[],meteors=[],tg={x:0,y:0},off={x:0,y:0};
+  function resize(){cv.width=window.innerWidth;cv.height=window.innerHeight}
+  function mkStars(){stars=[];for(let i=0;i<180;i++){const g=Math.random()<0.2,l=Math.random();stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+0.2,a:Math.random(),ts:Math.random()*0.008+0.002,c:g?'rgba(201,168,76,':'rgba(245,240,232,',p:l*0.04+0.005})}}
+  function spawnM(x,y,fc){
+    const ang=fc?Math.random()*Math.PI*2:(Math.random()*30+20)*Math.PI/180;
+    const sp=Math.random()*8+(fc?5:6);const g=Math.random()<0.2;
+    meteors.push({x:x??Math.random()*cv.width*1.3-cv.width*0.15,y:y??Math.random()*-200-40,vx:Math.cos(ang)*sp*(fc&&Math.random()>0.5?-1:1),vy:Math.sin(ang)*sp,a:1,fd:Math.random()*0.011+(fc?0.015:0.006),w:Math.random()*1.5+0.5,c:g?[201,168,76]:[210,200,255],tr:[]});
+  }
+  let lastM=0;
+  function maybeM(now){const iv=Math.random()*2200+900;if(now-lastM>iv){spawnM();if(Math.random()<0.25)spawnM();lastM=now}}
+  function drawM(){
+    meteors=meteors.filter(m=>m.a>0.02);
+    meteors.forEach(m=>{
+      m.tr.push({x:m.x,y:m.y});if(m.tr.length>20)m.tr.shift();
+      for(let i=1;i<m.tr.length;i++){const t=i/m.tr.length;ctx.beginPath();ctx.moveTo(m.tr[i-1].x,m.tr[i-1].y);ctx.lineTo(m.tr[i].x,m.tr[i].y);ctx.strokeStyle=`rgba(${m.c[0]},${m.c[1]},${m.c[2]},${(t*m.a*0.88).toFixed(2)})`;ctx.lineWidth=t*m.w*2.4;ctx.lineCap='round';ctx.stroke()}
+      const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.w*4);g.addColorStop(0,`rgba(${m.c[0]},${m.c[1]},${m.c[2]},${m.a})`);g.addColorStop(1,`rgba(${m.c[0]},${m.c[1]},${m.c[2]},0)`);ctx.beginPath();ctx.arc(m.x,m.y,m.w*4,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+      m.x+=m.vx;m.y+=m.vy;m.a-=m.fd;if(m.x>cv.width+200||m.y>cv.height+200||m.x<-200)m.a=0;
+    });
+  }
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    off.x+=(tg.x-off.x)*0.05;off.y+=(tg.y-off.y)*0.05;
+    stars.forEach(s=>{
+      s.a+=s.ts;if(s.a>1||s.a<0)s.ts*=-1;
+      const px=s.x+off.x*s.p*80,py=s.y+off.y*s.p*80;
+      if(s.r>0.9){const gw=ctx.createRadialGradient(px,py,0,px,py,s.r*5);gw.addColorStop(0,s.c+(s.a*0.32).toFixed(2)+')');gw.addColorStop(1,s.c+'0)');ctx.beginPath();ctx.arc(px,py,s.r*5,0,Math.PI*2);ctx.fillStyle=gw;ctx.fill()}
+      ctx.beginPath();ctx.arc(px,py,s.r,0,Math.PI*2);ctx.fillStyle=s.c+s.a.toFixed(2)+')';ctx.fill();
+    });
+    drawM();maybeM(performance.now());requestAnimationFrame(loop);
+  }
+  window.addEventListener('mousemove',e=>{tg.x=(e.clientX/window.innerWidth-.5);tg.y=(e.clientY/window.innerHeight-.5)});
+  window.addEventListener('click',e=>{if(e.target.closest('a,button'))return;for(let i=0;i<Math.floor(Math.random()*3)+2;i++)spawnM(e.clientX,e.clientY,true)});
+  resize();mkStars();loop();
+  window.addEventListener('resize',()=>{resize();mkStars()});
+})();
+</script>
+</body>
+</html>
